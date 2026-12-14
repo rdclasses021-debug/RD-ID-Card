@@ -1,0 +1,3440 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RD ID CARD â€” Automatic ID Card Generator</title>
+  <link rel="icon" type="image/png" href="https://i.ibb.co/v6wR9f0L/Gemini-Generated-Image-l22hn4l22hn4l22h.png" />
+  <link rel="apple-touch-icon" href="https://i.ibb.co/v6wR9f0L/Gemini-Generated-Image-l22hn4l22hn4l22h.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg-page: #F6F6F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2F2F2;
+  --text-primary: #111111;
+  --text-secondary: #666666;
+  --border: #E5E5E5;
+  --border-strong: #CCCCCC;
+  --accent: #111111;
+  --accent-hover: #2B2B2B;
+  --danger: #B91C1C;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(17, 17, 17, 0.04);
+  --shadow-md: 0 8px 24px rgba(17, 17, 17, 0.06);
+  --shadow-lg: 0 18px 42px rgba(17, 17, 17, 0.10);
+  --font: 'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --transition: 0.16s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+  font-family: var(--font);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.hidden { display: none !important; }
+.mt-20 { margin-top: 20px; }
+
+/* ==================== TOPBAR ==================== */
+.topbar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-count {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ==================== STEPPER ==================== */
+.stepper-bar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.stepper-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 13.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition);
+}
+
+.step-pill:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.step-pill.active {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.step-pill.completed .step-num {
+  background: var(--text-primary);
+  color: #FFFFFF;
+  border-color: var(--text-primary);
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.step-pill.active .step-num {
+  background: #FFFFFF;
+  color: var(--accent);
+  border-color: #FFFFFF;
+}
+
+.step-connector {
+  width: 28px;
+  height: 1px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ==================== MAIN LAYOUT ==================== */
+.main-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+
+.wizard-layout {
+  display: grid;
+  grid-template-columns: 1fr 410px;
+  gap: 28px;
+  align-items: start;
+}
+
+.wizard-layout.full-width {
+  grid-template-columns: 1fr;
+}
+
+.wizard-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-panel {
+  display: none;
+}
+
+.step-panel.active {
+  display: block;
+}
+
+.step-header {
+  margin-bottom: 26px;
+}
+
+.step-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.step-header h1, .final-header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.step-header p, .final-header p {
+  color: var(--text-secondary);
+  margin-top: 6px;
+  font-size: 14.5px;
+}
+
+/* ==================== FORMS ==================== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field.full-span {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.req { color: var(--danger); }
+.opt { color: var(--text-secondary); font-weight: 400; }
+
+.input-lg {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-size: 14.5px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.input-lg:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.07);
+}
+
+.input-lg.invalid {
+  border-color: var(--danger);
+}
+
+.field-error {
+  font-size: 12px;
+  color: var(--danger);
+  min-height: 16px;
+}
+
+/* ==================== UPLOADS ==================== */
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upload-box label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.drop-area {
+  height: 142px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.drop-area:hover, .drop-area.dragover {
+  border-color: var(--accent);
+  background: #EBEBEB;
+}
+
+.drop-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.drop-placeholder small {
+  font-size: 11px;
+}
+
+.thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.thumb-img.contain {
+  object-fit: contain;
+}
+
+.upload-actions {
+  display: flex;
+  justify-content: space-between;
+  min-height: 20px;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-link.danger {
+  color: var(--danger);
+}
+
+/* ==================== TEMPLATES GRID ==================== */
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.tpl-card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.tpl-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.tpl-card.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.tpl-thumb {
+  background: var(--bg-subtle);
+  padding: 16px;
+  height: 164px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.tpl-thumb canvas {
+  max-width: 100%;
+  max-height: 134px;
+  border-radius: 6px;
+  box-shadow: var(--shadow-md);
+}
+
+.tpl-info {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tpl-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.tpl-tag {
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* ==================== LIVE PREVIEW PANEL ==================== */
+.live-preview-panel {
+  position: sticky;
+  top: 90px;
+}
+
+.preview-card-shell {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.preview-title {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.preview-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.segmented {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.preview-stage {
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px 16px;
+  min-height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+}
+
+.preview-stage canvas {
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+}
+
+.preview-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 12px;
+}
+
+/* ==================== STEP 4: FINAL PREVIEW ==================== */
+.final-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.final-top-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.quick-switch-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+  overflow-x: auto;
+}
+
+.quick-switch-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.quick-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.chip-btn:hover {
+  border-color: var(--accent);
+}
+
+.chip-btn.active {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+.final-cards-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.final-card-col {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.side-badge {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.final-canvas-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 240px;
+}
+
+.final-canvas-wrap canvas {
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+}
+
+.export-bar {
+  padding: 20px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+}
+
+.export-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* ==================== BUTTONS & FOOTER ==================== */
+.step-footer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 13.5px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-lg {
+  padding: 12px 20px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+/* ==================== MODALS & TOAST ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-lg {
+  max-width: 780px;
+}
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  background: var(--bg-subtle);
+}
+
+.saved-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.saved-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.saved-item-title {
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.saved-item-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.saved-item-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.cropper-stage-wrap {
+  display: flex;
+  justify-content: center;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+#cropperCanvas {
+  cursor: grab;
+  max-width: 100%;
+}
+
+.cropper-controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: end;
+  margin: 14px 0 8px;
+}
+
+.helper-text {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 200;
+}
+
+.toast {
+  background: var(--accent);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 980px) {
+  .wizard-layout {
+    grid-template-columns: 1fr;
+  }
+  .live-preview-panel {
+    position: static;
+  }
+  .final-cards-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .main-container {
+    padding: 16px 14px 48px;
+  }
+  .wizard-card {
+    padding: 20px 16px;
+  }
+  .form-grid, .upload-grid {
+    grid-template-columns: 1fr;
+  }
+  .step-connector {
+    display: none;
+  }
+  .stepper-inner {
+    justify-content: flex-start;
+    padding: 10px 14px;
+  }
+  .step-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .export-group {
+    flex-direction: column;
+  }
+}
+
+
+/* ==================== VALIDITY & AUTO-EXPIRY ==================== */
+.validity-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.validity-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.validity-input-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.month-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepper-btn {
+  width: 42px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all var(--transition);
+}
+
+.stepper-btn:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+.stepper-btn:active {
+  transform: scale(0.95);
+}
+
+.month-num-input {
+  text-align: center;
+  font-weight: 700;
+  padding: 10px 8px;
+}
+
+.month-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.preset-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.preset-pill:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.preset-pill.active {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+.expiry-auto-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.expiry-auto-box.pulse {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+  transform: translateY(-1px);
+}
+
+.expiry-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.expiry-value {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.expiry-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ==================== SMOOTH ANIMATIONS ==================== */
+.step-panel.active {
+  animation: stepFadeSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes stepFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.preview-stage canvas.card-animate {
+  animation: cardFlipPop 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardFlipPop {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.97) rotateY(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg);
+  }
+}
+
+.modal-backdrop:not(.hidden) .modal {
+  animation: modalPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.toast {
+  animation: toastSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 680px) {
+  .validity-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==================== WELCOME CIRCLE LOGO SCREEN & LOADER ==================== */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  background: #111111;
+  color: #FFFFFF;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.55s;
+}
+
+.welcome-screen.hide {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  animation: welcomePop 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes welcomePop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.welcome-logo-ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #555555 50%, #FFFFFF 100%);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.5);
+  animation: ringPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.14), 0 22px 48px rgba(0, 0, 0, 0.65);
+    transform: scale(1.03);
+  }
+}
+
+.welcome-logo-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #FFFFFF;
+}
+
+.welcome-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+
+.welcome-sub {
+  font-size: 13px;
+  color: #A3A3A3;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+
+/* User-provided .loader animation */
+.loader {
+  width: 65px;
+  aspect-ratio: 1;
+  position: relative;
+}
+.loader:before,
+.loader:after {
+  content: "";
+  position: absolute;
+  border-radius: 50px;
+  box-shadow: 0 0 0 3px inset #fff;
+  animation: l4 2.5s infinite;
+}
+.loader:after {
+  animation-delay: -1.25s;
+}
+@keyframes l4 {
+  0% {
+    inset: 0 35px 35px 0;
+  }
+  12.5% {
+    inset: 0 35px 0 0;
+  }
+  25% {
+    inset: 35px 35px 0 0;
+  }
+  37.5% {
+    inset: 35px 0 0 0;
+  }
+  50% {
+    inset: 35px 0 0 35px;
+  }
+  62.5% {
+    inset: 0 0 0 35px;
+  }
+  75% {
+    inset: 0 0 35px 35px;
+  }
+  87.5% {
+    inset: 0 0 35px 0;
+  }
+  100% {
+    inset: 0 35px 35px 0;
+  }
+}
+
+/* ==================== HEADER LOGO & ADVANCED ANIMATIONS ==================== */
+.header-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow-sm);
+  background: #FFFFFF;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.brand:hover .header-logo {
+  transform: rotate(-4deg) scale(1.06);
+  box-shadow: 0 4px 14px rgba(17, 17, 17, 0.16);
+}
+
+/* Staggered field entrance */
+.step-panel.active .form-field,
+.step-panel.active .upload-box {
+  animation: fieldStaggerIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.step-panel.active .form-field:nth-child(1),
+.step-panel.active .upload-box:nth-child(1) { animation-delay: 0.03s; }
+.step-panel.active .form-field:nth-child(2),
+.step-panel.active .upload-box:nth-child(2) { animation-delay: 0.06s; }
+.step-panel.active .form-field:nth-child(3),
+.step-panel.active .upload-box:nth-child(3) { animation-delay: 0.09s; }
+.step-panel.active .form-field:nth-child(4) { animation-delay: 0.12s; }
+.step-panel.active .form-field:nth-child(5) { animation-delay: 0.15s; }
+.step-panel.active .form-field:nth-child(6) { animation-delay: 0.18s; }
+.step-panel.active .form-field:nth-child(7) { animation-delay: 0.21s; }
+.step-panel.active .form-field:nth-child(8) { animation-delay: 0.24s; }
+.step-panel.active .form-field:nth-child(9) { animation-delay: 0.27s; }
+.step-panel.active .form-field:nth-child(10) { animation-delay: 0.30s; }
+
+@keyframes fieldStaggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Interactive 3D hover on template & final cards */
+.tpl-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.24s ease,
+              border-color 0.2s ease;
+}
+
+.tpl-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 14px 30px rgba(17, 17, 17, 0.10);
+}
+
+.final-canvas-wrap canvas {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.final-canvas-wrap canvas:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 24px 50px rgba(17, 17, 17, 0.16);
+}
+
+/* Primary button subtle sheen */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  transition: left 0.45s ease;
+}
+
+.btn-primary:hover::after {
+  left: 140%;
+}
+
+</style>
+
+  <!-- External Libraries for 300 DPI PDF, QR & Barcode -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js" defer></script>
+
+  <!-- Application Scripts (Bundled) -->
+  <script>
+// === js\templates.js ===
+(function (global) {
+  'use strict';
+
+  const CR80_H = { format: 'horizontal', widthMm: 85.60, heightMm: 53.98, logicalW: 856, logicalH: 540 };
+  const CR80_V = { format: 'vertical', widthMm: 53.98, heightMm: 85.60, logicalW: 540, logicalH: 856 };
+
+  const txt = (x, y, w, h, text, opts = {}) => ({
+    type: 'text', x, y, w, h, text,
+    fontSize: opts.fontSize || 18,
+    fontFamily: opts.fontFamily || 'Inter',
+    fontWeight: opts.fontWeight || '500',
+    align: opts.align || 'left',
+    color: opts.color || '#111111'
+  });
+
+  const rect = (x, y, w, h, opts = {}) => ({
+    type: 'rect', x, y, w, h,
+    fill: opts.fill !== undefined ? opts.fill : '#111111',
+    stroke: opts.stroke || 'transparent',
+    strokeWidth: opts.strokeWidth || 0,
+    radius: opts.radius || 0
+  });
+
+  const line = (x, y, w, h = 2, color = '#E5E5E5') => ({
+    type: 'line', x, y, w, h, color
+  });
+
+  const photo = (x, y, w, h, opts = {}) => ({
+    type: 'photo', x, y, w, h,
+    shape: opts.shape || 'rect',
+    radius: opts.radius !== undefined ? opts.radius : 10,
+    borderColor: opts.borderColor || '#E5E5E5',
+    borderWidth: opts.borderWidth !== undefined ? opts.borderWidth : 2
+  });
+
+  const logo = (x, y, w, h) => ({ type: 'logo', x, y, w, h });
+  const sig = (x, y, w, h, color = '#111111') => ({ type: 'signature', x, y, w, h, color });
+  const qr = (x, y, w, h, fg = '#111111', bg = '#FFFFFF') => ({
+    type: 'qr', x, y, w, h,
+    value: 'ID:{{idNumber}}|{{fullName}}|{{orgName}}',
+    fgColor: fg, bgColor: bg
+  });
+  const barcode = (x, y, w, h, fg = '#111111') => ({
+    type: 'barcode', x, y, w, h, value: '{{idNumber}}', fgColor: fg
+  });
+
+  function backHorizontal(dark = false) {
+    const bg = dark ? '#111111' : '#FFFFFF';
+    const fg = dark ? '#FFFFFF' : '#111111';
+    const muted = dark ? '#A3A3A3' : '#666666';
+    const rule = dark ? '#2E2E2E' : '#E5E5E5';
+    return {
+      bgColor: bg,
+      borderColor: rule,
+      borderWidth: 1,
+      borderRadius: 12,
+      elements: [
+        rect(0, 0, 856, 72, { fill: dark ? '#1C1C1C' : '#111111' }),
+        txt(36, 22, 540, 28, '{{orgName}} â€” IDENTITY CARD', { fontSize: 17, fontWeight: '700', color: '#FFFFFF' }),
+        txt(36, 102, 560, 24, 'Phone: {{phone}}', { fontSize: 15, color: fg }),
+        txt(36, 138, 560, 24, 'Email: {{email}}', { fontSize: 15, color: fg }),
+        txt(36, 174, 560, 24, 'Date of Birth: {{dob}}', { fontSize: 15, color: fg }),
+        txt(36, 210, 560, 48, 'Address: {{address}}', { fontSize: 14, color: fg }),
+        txt(36, 266, 560, 24, 'Joined: {{joiningDate}}   |   Valid Till: {{expiryDate}}', { fontSize: 13, fontWeight: '600', color: fg }),
+        txt(36, 294, 560, 36, 'Issued By: {{orgName}}, {{orgAddress}}', { fontSize: 12, color: muted }),
+        qr(644, 102, 174, 174, fg, bg),
+        line(36, 338, 784, 2, rule),
+        txt(36, 358, 520, 54, 'If found, please return this card to {{orgName}}. Non-transferable.', { fontSize: 13, color: muted }),
+        barcode(36, 434, 340, 72, fg),
+        sig(618, 368, 196, 66, fg),
+        txt(618, 444, 196, 22, 'Authorized Signature', { fontSize: 12, fontWeight: '600', align: 'center', color: muted })
+      ]
+    };
+  }
+
+  function backVertical(dark = false) {
+    const bg = dark ? '#111111' : '#FFFFFF';
+    const fg = dark ? '#FFFFFF' : '#111111';
+    const muted = dark ? '#A3A3A3' : '#666666';
+    const rule = dark ? '#2E2E2E' : '#E5E5E5';
+    return {
+      bgColor: bg,
+      borderColor: rule,
+      borderWidth: 1,
+      borderRadius: 12,
+      elements: [
+        rect(0, 0, 540, 82, { fill: dark ? '#1C1C1C' : '#111111' }),
+        txt(32, 26, 476, 30, '{{orgName}}', { fontSize: 20, fontWeight: '700', align: 'center', color: '#FFFFFF' }),
+        qr(180, 114, 180, 180, fg, bg),
+        txt(32, 304, 476, 22, 'SCAN TO VERIFY IDENTITY', { fontSize: 11, fontWeight: '600', align: 'center', color: muted }),
+        line(36, 340, 468, 2, rule),
+        txt(36, 366, 468, 24, 'Phone: {{phone}}', { fontSize: 15, color: fg }),
+        txt(36, 402, 468, 24, 'Email: {{email}}', { fontSize: 15, color: fg }),
+        txt(36, 438, 468, 24, 'Date of Birth: {{dob}}', { fontSize: 15, color: fg }),
+        txt(36, 474, 468, 52, 'Address: {{address}}', { fontSize: 14, color: fg }),
+        txt(36, 536, 468, 24, 'Joined: {{joiningDate}} Â· Expires: {{expiryDate}}', { fontSize: 13, fontWeight: '600', color: fg }),
+        txt(36, 564, 468, 36, 'Organization: {{orgAddress}}', { fontSize: 12, color: muted }),
+        line(36, 608, 468, 2, rule),
+        barcode(90, 628, 360, 72, fg),
+        sig(170, 724, 200, 64, fg),
+        txt(140, 794, 260, 22, 'Authorized Signature', { fontSize: 12, fontWeight: '600', align: 'center', color: muted })
+      ]
+    };
+  }
+
+  const TEMPLATES = [
+    // 1. Classic (Horizontal header bar + left photo + barcode)
+    {
+      id: 'classic',
+      name: 'Classic',
+      tag: 'Horizontal',
+      dimensions: { ...CR80_H },
+      front: {
+        bgColor: '#FFFFFF', borderColor: '#E5E5E5', borderWidth: 1, borderRadius: 12,
+        elements: [
+          rect(0, 0, 856, 92, { fill: '#111111' }),
+          logo(34, 18, 56, 56),
+          txt(106, 22, 480, 30, '{{orgName}}', { fontSize: 23, fontWeight: '700', color: '#FFFFFF' }),
+          txt(106, 54, 480, 20, '{{orgAddress}}', { fontSize: 12, color: '#CCCCCC' }),
+          txt(620, 34, 200, 24, 'ID: {{idNumber}}', { fontSize: 15, fontWeight: '700', align: 'right', color: '#FFFFFF' }),
+          photo(36, 124, 190, 230, { shape: 'rect', radius: 10, borderColor: '#E5E5E5', borderWidth: 2 }),
+          txt(254, 128, 560, 40, '{{fullName}}', { fontSize: 30, fontWeight: '700', color: '#111111' }),
+          txt(254, 172, 560, 26, '{{designation}}', { fontSize: 17, fontWeight: '600', color: '#111111' }),
+          txt(254, 202, 560, 24, '{{department}}', { fontSize: 15, color: '#666666' }),
+          line(254, 238, 560, 2, '#E5E5E5'),
+          txt(254, 256, 270, 24, 'Phone: {{phone}}', { fontSize: 14, color: '#111111' }),
+          txt(540, 256, 270, 24, 'DOB: {{dob}}', { fontSize: 14, color: '#111111' }),
+          txt(254, 290, 560, 24, 'Email: {{email}}', { fontSize: 14, color: '#666666' }),
+          txt(254, 324, 560, 24, 'Joined: {{joiningDate}}  Â·  Expires: {{expiryDate}}', { fontSize: 13, fontWeight: '600', color: '#111111' }),
+          txt(254, 354, 560, 30, 'Address: {{address}}', { fontSize: 13, color: '#666666' }),
+          line(36, 396, 784, 2, '#E5E5E5'),
+          barcode(36, 418, 340, 76),
+          sig(618, 414, 194, 58),
+          txt(618, 478, 194, 22, 'Authorized Signatory', { fontSize: 12, fontWeight: '600', align: 'center', color: '#666666' })
+        ]
+      },
+      back: backHorizontal(false)
+    },
+
+    // 2. Modern (Split left dark sidebar + circular photo + QR)
+    {
+      id: 'modern',
+      name: 'Modern',
+      tag: 'Horizontal',
+      dimensions: { ...CR80_H },
+      front: {
+        bgColor: '#FFFFFF', borderColor: '#E5E5E5', borderWidth: 1, borderRadius: 14,
+        elements: [
+          rect(0, 0, 256, 540, { fill: '#111111' }),
+          photo(43, 44, 170, 170, { shape: 'circle', borderColor: '#FFFFFF', borderWidth: 4 }),
+          txt(20, 242, 216, 20, 'ID NUMBER', { fontSize: 11, fontWeight: '600', align: 'center', color: '#A3A3A3' }),
+          txt(20, 266, 216, 26, '{{idNumber}}', { fontSize: 17, fontWeight: '700', align: 'center', color: '#FFFFFF' }),
+          qr(68, 344, 120, 120, '#FFFFFF', '#111111'),
+          logo(294, 34, 48, 48),
+          txt(354, 38, 464, 30, '{{orgName}}', { fontSize: 22, fontWeight: '700', color: '#111111' }),
+          txt(354, 68, 464, 20, '{{orgAddress}}', { fontSize: 12, color: '#666666' }),
+          line(294, 102, 524, 2, '#111111'),
+          txt(294, 130, 524, 40, '{{fullName}}', { fontSize: 30, fontWeight: '800', color: '#111111' }),
+          txt(294, 176, 524, 26, '{{designation}} Â· {{department}}', { fontSize: 16, fontWeight: '500', color: '#666666' }),
+          txt(294, 236, 524, 24, 'Phone: {{phone}}', { fontSize: 15, color: '#111111' }),
+          txt(294, 270, 524, 24, 'Email: {{email}}', { fontSize: 15, color: '#111111' }),
+          txt(294, 304, 524, 24, 'DOB: {{dob}}', { fontSize: 15, color: '#111111' }),
+          txt(294, 338, 524, 24, 'Joined: {{joiningDate}}  Â·  Valid Till: {{expiryDate}}', { fontSize: 13, fontWeight: '600', color: '#111111' }),
+          txt(294, 368, 524, 38, 'Address: {{address}}', { fontSize: 13, color: '#666666' }),
+          sig(618, 416, 196, 58),
+          txt(618, 478, 196, 20, 'Authorized Signature', { fontSize: 12, align: 'center', color: '#666666' })
+        ]
+      },
+      back: backHorizontal(false)
+    },
+
+    // 3. Corporate (Top-right logo, large executive name, right-side photo)
+    {
+      id: 'corporate',
+      name: 'Corporate',
+      tag: 'Horizontal',
+      dimensions: { ...CR80_H },
+      front: {
+        bgColor: '#FFFFFF', borderColor: '#111111', borderWidth: 2, borderRadius: 10,
+        elements: [
+          txt(40, 36, 520, 30, '{{orgName}}', { fontSize: 22, fontWeight: '800', color: '#111111' }),
+          txt(40, 68, 520, 20, '{{orgAddress}}', { fontSize: 12, color: '#666666' }),
+          logo(752, 32, 60, 60),
+          line(40, 108, 776, 2, '#111111'),
+          txt(40, 138, 500, 42, '{{fullName}}', { fontSize: 32, fontWeight: '800', color: '#111111' }),
+          txt(40, 186, 500, 26, '{{designation}}', { fontSize: 18, fontWeight: '600', color: '#111111' }),
+          txt(40, 218, 500, 24, '{{department}}', { fontSize: 15, color: '#666666' }),
+          rect(40, 266, 220, 34, { fill: '#111111', radius: 6 }),
+          txt(40, 273, 220, 22, 'ID: {{idNumber}}', { fontSize: 14, fontWeight: '700', align: 'center', color: '#FFFFFF' }),
+          txt(40, 330, 500, 24, 'Tel: {{phone}}   |   DOB: {{dob}}', { fontSize: 14, color: '#111111' }),
+          txt(40, 364, 500, 24, 'Email: {{email}}', { fontSize: 14, color: '#666666' }),
+          txt(40, 394, 500, 22, 'Joined: {{joiningDate}}  Â·  Valid Till: {{expiryDate}}', { fontSize: 13, fontWeight: '600', color: '#111111' }),
+          photo(596, 138, 216, 250, { shape: 'rect', radius: 8, borderColor: '#111111', borderWidth: 2 }),
+          line(40, 422, 776, 1, '#E5E5E5'),
+          txt(40, 444, 480, 44, '{{address}}', { fontSize: 13, color: '#666666' }),
+          sig(606, 434, 200, 52),
+          txt(606, 490, 200, 20, 'Director Signature', { fontSize: 11, align: 'center', color: '#666666' })
+        ]
+      },
+      back: backHorizontal(false)
+    },
+
+    // 4. Student (Vertical: dark top band + overlapping circular photo + ID pill + barcode)
+    {
+      id: 'student',
+      name: 'Student',
+      tag: 'Vertical',
+      dimensions: { ...CR80_V },
+      front: {
+        bgColor: '#FFFFFF', borderColor: '#E5E5E5', borderWidth: 1, borderRadius: 14,
+        elements: [
+          rect(0, 0, 540, 184, { fill: '#111111' }),
+          logo(238, 22, 64, 50),
+          txt(32, 80, 476, 30, '{{orgName}}', { fontSize: 22, fontWeight: '700', align: 'center', color: '#FFFFFF' }),
+          txt(32, 114, 476, 20, 'STUDENT IDENTITY CARD', { fontSize: 11, fontWeight: '600', align: 'center', color: '#CCCCCC' }),
+          photo(165, 146, 210, 210, { shape: 'circle', borderColor: '#FFFFFF', borderWidth: 6 }),
+          txt(32, 378, 476, 38, '{{fullName}}', { fontSize: 28, fontWeight: '700', align: 'center', color: '#111111' }),
+          txt(32, 420, 476, 24, '{{department}}', { fontSize: 16, fontWeight: '500', align: 'center', color: '#666666' }),
+          txt(32, 448, 476, 22, '{{designation}}', { fontSize: 14, align: 'center', color: '#666666' }),
+          rect(130, 488, 280, 36, { fill: '#F5F5F5', stroke: '#E5E5E5', strokeWidth: 1, radius: 18 }),
+          txt(130, 496, 280, 22, 'Roll / ID: {{idNumber}}', { fontSize: 14, fontWeight: '700', align: 'center', color: '#111111' }),
+          line(44, 548, 452, 1, '#E5E5E5'),
+          txt(44, 570, 452, 24, 'Phone: {{phone}}', { fontSize: 15, color: '#111111' }),
+          txt(44, 604, 452, 24, 'DOB: {{dob}}', { fontSize: 15, color: '#111111' }),
+          txt(44, 638, 452, 24, 'Email: {{email}}', { fontSize: 14, color: '#666666' }),
+          txt(44, 672, 452, 24, 'Joined: {{joiningDate}}  Â·  Expires: {{expiryDate}}', { fontSize: 13, fontWeight: '600', color: '#111111' }),
+          txt(44, 700, 452, 34, 'Address: {{address}}', { fontSize: 13, color: '#666666' }),
+          barcode(90, 740, 360, 72)
+        ]
+      },
+      back: backVertical(false)
+    },
+
+    // 5. Premium (Obsidian black dark mode card)
+    {
+      id: 'premium',
+      name: 'Premium',
+      tag: 'Horizontal',
+      dimensions: { ...CR80_H },
+      front: {
+        bgColor: '#111111', borderColor: '#2E2E2E', borderWidth: 1, borderRadius: 14,
+        elements: [
+          logo(36, 28, 50, 50),
+          txt(100, 30, 440, 30, '{{orgName}}', { fontSize: 22, fontWeight: '700', color: '#FFFFFF' }),
+          txt(100, 60, 440, 20, '{{orgAddress}}', { fontSize: 12, color: '#A3A3A3' }),
+          rect(632, 30, 188, 34, { fill: '#FFFFFF', radius: 17 }),
+          txt(632, 37, 188, 22, '{{idNumber}}', { fontSize: 14, fontWeight: '700', align: 'center', color: '#111111' }),
+          line(36, 100, 784, 1, '#2E2E2E'),
+          photo(36, 128, 194, 234, { shape: 'rect', radius: 12, borderColor: '#3A3A3A', borderWidth: 2 }),
+          txt(262, 132, 540, 40, '{{fullName}}', { fontSize: 31, fontWeight: '700', color: '#FFFFFF' }),
+          txt(262, 180, 540, 26, '{{designation}} Â· {{department}}', { fontSize: 16, fontWeight: '500', color: '#B3B3B3' }),
+          txt(262, 240, 360, 24, 'Phone: {{phone}}', { fontSize: 15, color: '#E5E5E5' }),
+          txt(262, 274, 360, 24, 'Email: {{email}}', { fontSize: 15, color: '#E5E5E5' }),
+          txt(262, 308, 360, 24, 'DOB: {{dob}}', { fontSize: 15, color: '#E5E5E5' }),
+          txt(262, 342, 360, 24, 'Joined: {{joiningDate}} Â· Expires: {{expiryDate}}', { fontSize: 13, fontWeight: '600', color: '#FFFFFF' }),
+          qr(676, 236, 140, 140, '#FFFFFF', '#111111'),
+          line(36, 404, 784, 1, '#2E2E2E'),
+          txt(36, 430, 480, 44, '{{address}}', { fontSize: 13, color: '#A3A3A3' }),
+          sig(624, 416, 190, 56, '#FFFFFF'),
+          txt(624, 478, 190, 20, 'Authorized Signature', { fontSize: 12, align: 'center', color: '#A3A3A3' })
+        ]
+      },
+      back: backHorizontal(true)
+    },
+
+    // 6. Minimal (Ultra-clean white editorial layout with double border)
+    {
+      id: 'minimal',
+      name: 'Minimal',
+      tag: 'Horizontal',
+      dimensions: { ...CR80_H },
+      front: {
+        bgColor: '#FFFFFF', borderColor: '#111111', borderWidth: 1, borderRadius: 12,
+        elements: [
+          rect(16, 16, 824, 508, { fill: 'transparent', stroke: '#E5E5E5', strokeWidth: 2, radius: 10 }),
+          logo(42, 38, 48, 48),
+          txt(102, 42, 440, 28, '{{orgName}}', { fontSize: 21, fontWeight: '700', color: '#111111' }),
+          txt(102, 70, 440, 20, '{{orgAddress}}', { fontSize: 12, color: '#666666' }),
+          txt(590, 46, 222, 24, '{{idNumber}}', { fontSize: 16, fontWeight: '700', align: 'right', color: '#111111' }),
+          line(42, 106, 772, 1, '#E5E5E5'),
+          photo(42, 134, 184, 220, { shape: 'circle', borderColor: '#111111', borderWidth: 2 }),
+          txt(258, 140, 540, 40, '{{fullName}}', { fontSize: 29, fontWeight: '700', color: '#111111' }),
+          txt(258, 184, 540, 26, '{{designation}} â€” {{department}}', { fontSize: 16, color: '#666666' }),
+          txt(258, 236, 260, 24, 'Phone: {{phone}}', { fontSize: 14, color: '#111111' }),
+          txt(536, 236, 260, 24, 'DOB: {{dob}}', { fontSize: 14, color: '#111111' }),
+          txt(258, 270, 540, 24, 'Email: {{email}}', { fontSize: 14, color: '#666666' }),
+          txt(258, 304, 540, 24, 'Joined: {{joiningDate}}  Â·  Valid Till: {{expiryDate}}', { fontSize: 13, fontWeight: '600', color: '#111111' }),
+          txt(258, 334, 540, 42, 'Address: {{address}}', { fontSize: 13, color: '#666666' }),
+          line(42, 396, 772, 1, '#E5E5E5'),
+          sig(612, 412, 190, 56),
+          txt(612, 472, 190, 20, 'Authorized Signatory', { fontSize: 12, align: 'center', color: '#666666' })
+        ]
+      },
+      back: backHorizontal(false)
+    },
+
+    // 7. Vertical (Two-tone architectural split vertical card)
+    {
+      id: 'vertical',
+      name: 'Vertical',
+      tag: 'Vertical',
+      dimensions: { ...CR80_V },
+      front: {
+        bgColor: '#FFFFFF', borderColor: '#E5E5E5', borderWidth: 1, borderRadius: 14,
+        elements: [
+          rect(0, 0, 540, 390, { fill: '#111111' }),
+          logo(34, 28, 48, 48),
+          txt(94, 32, 410, 28, '{{orgName}}', { fontSize: 21, fontWeight: '700', color: '#FFFFFF' }),
+          txt(94, 62, 410, 20, '{{orgAddress}}', { fontSize: 12, color: '#A3A3A3' }),
+          photo(155, 108, 230, 250, { shape: 'rect', radius: 12, borderColor: '#FFFFFF', borderWidth: 3 }),
+          txt(32, 414, 476, 38, '{{fullName}}', { fontSize: 28, fontWeight: '700', align: 'center', color: '#111111' }),
+          txt(32, 456, 476, 24, '{{designation}} Â· {{department}}', { fontSize: 15, align: 'center', color: '#666666' }),
+          line(44, 502, 452, 1, '#E5E5E5'),
+          txt(44, 526, 452, 26, 'ID: {{idNumber}}', { fontSize: 17, fontWeight: '700', align: 'center', color: '#111111' }),
+          txt(44, 566, 452, 24, 'Phone: {{phone}}   |   DOB: {{dob}}', { fontSize: 14, align: 'center', color: '#111111' }),
+          txt(44, 598, 452, 24, '{{email}}', { fontSize: 14, align: 'center', color: '#666666' }),
+          txt(44, 630, 452, 22, 'Joined: {{joiningDate}} Â· Valid Till: {{expiryDate}}', { fontSize: 13, fontWeight: '600', align: 'center', color: '#111111' }),
+          qr(44, 668, 140, 140, '#111111', '#FFFFFF'),
+          sig(274, 700, 210, 62),
+          txt(274, 770, 210, 20, 'Authorized Signature', { fontSize: 12, align: 'center', color: '#666666' })
+        ]
+      },
+      back: backVertical(true)
+    },
+
+    // 8. Horizontal (QR-first framed card)
+    {
+      id: 'horizontal',
+      name: 'Horizontal',
+      tag: 'Horizontal',
+      dimensions: { ...CR80_H },
+      front: {
+        bgColor: '#F5F5F5', borderColor: '#E5E5E5', borderWidth: 1, borderRadius: 14,
+        elements: [
+          rect(24, 24, 808, 492, { fill: '#FFFFFF', stroke: '#E5E5E5', strokeWidth: 1, radius: 12 }),
+          logo(48, 44, 48, 48),
+          txt(108, 48, 420, 28, '{{orgName}}', { fontSize: 22, fontWeight: '700', color: '#111111' }),
+          txt(108, 78, 420, 20, '{{orgAddress}}', { fontSize: 12, color: '#666666' }),
+          photo(48, 124, 180, 214, { shape: 'rect', radius: 10, borderColor: '#E5E5E5', borderWidth: 2 }),
+          txt(252, 128, 350, 36, '{{fullName}}', { fontSize: 26, fontWeight: '700', color: '#111111' }),
+          txt(252, 168, 350, 24, '{{designation}}', { fontSize: 16, fontWeight: '600', color: '#111111' }),
+          txt(252, 196, 350, 22, '{{department}}', { fontSize: 14, color: '#666666' }),
+          txt(252, 232, 350, 24, 'ID: {{idNumber}}', { fontSize: 15, fontWeight: '700', color: '#111111' }),
+          txt(252, 266, 350, 22, 'Tel: {{phone}}', { fontSize: 14, color: '#111111' }),
+          txt(252, 296, 350, 22, 'Email: {{email}}', { fontSize: 13, color: '#666666' }),
+          txt(252, 326, 350, 22, 'Joined: {{joiningDate}} Â· Expires: {{expiryDate}}', { fontSize: 13, fontWeight: '600', color: '#111111' }),
+          rect(620, 48, 186, 236, { fill: '#111111', radius: 10 }),
+          qr(641, 68, 144, 144, '#FFFFFF', '#111111'),
+          txt(626, 224, 174, 38, 'SCAN TO VERIFY', { fontSize: 11, fontWeight: '700', align: 'center', color: '#FFFFFF' }),
+          line(48, 370, 760, 1, '#E5E5E5'),
+          barcode(48, 392, 340, 74),
+          sig(610, 390, 190, 56),
+          txt(610, 452, 190, 20, 'Authorized Signatory', { fontSize: 12, align: 'center', color: '#666666' })
+        ]
+      },
+      back: backHorizontal(false)
+    }
+  ];
+
+  global.RDTemplates = {
+    TEMPLATES,
+    getById(id) {
+      return TEMPLATES.find((t) => t.id === id) || TEMPLATES[0];
+    }
+  };
+})(window);
+
+
+// === js\renderer.js ===
+(function (global) {
+  'use strict';
+
+  const imageCache = new Map();
+
+  function loadImage(src) {
+    if (!src) return Promise.resolve(null);
+    if (imageCache.has(src)) return imageCache.get(src);
+    const p = new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+    imageCache.set(src, p);
+    return p;
+  }
+
+  function interpolate(str, data) {
+    if (!str) return '';
+    return String(str).replace(/\{\{(\w+)\}\}/g, (_, k) => {
+      return data && data[k] !== undefined && data[k] !== null ? String(data[k]) : '';
+    });
+  }
+
+  function roundedRectPath(ctx, x, y, w, h, r) {
+    const rad = Math.max(0, Math.min(r || 0, Math.min(w, h) / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  }
+
+  function drawImageCover(ctx, img, x, y, w, h) {
+    const ir = img.width / img.height;
+    const br = w / h;
+    let sx = 0, sy = 0, sw = img.width, sh = img.height;
+    if (ir > br) {
+      sw = img.height * br;
+      sx = (img.width - sw) / 2;
+    } else {
+      sh = img.width / br;
+      sy = (img.height - sh) / 2;
+    }
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+
+  function drawImageContain(ctx, img, x, y, w, h) {
+    const ir = img.width / img.height;
+    const br = w / h;
+    let dw = w, dh = h, dx = x, dy = y;
+    if (ir > br) {
+      dh = w / ir;
+      dy = y + (h - dh) / 2;
+    } else {
+      dw = h * ir;
+      dx = x + (w - dw) / 2;
+    }
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+
+  function drawWrappedText(ctx, text, el) {
+    const fontSize = el.fontSize || 18;
+    const fontFamily = el.fontFamily || 'Inter, sans-serif';
+    const fontWeight = el.fontWeight || '500';
+    const align = el.align || 'left';
+    const lineHeight = fontSize * 1.28;
+
+    ctx.font = `${fontWeight} ${fontSize}px ${fontFamily}`;
+    ctx.fillStyle = el.color || '#111111';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = align;
+
+    const anchorX =
+      align === 'center' ? el.x + el.w / 2 :
+      align === 'right' ? el.x + el.w :
+      el.x;
+
+    let curY = el.y;
+    for (const para of String(text).split('\n')) {
+      const words = para.split(' ');
+      let line = '';
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > el.w && line) {
+          ctx.fillText(line, anchorX, curY);
+          line = word;
+          curY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, anchorX, curY);
+        curY += lineHeight;
+      }
+    }
+  }
+
+  function drawQRCode(ctx, el, data) {
+    const value = interpolate(el.value || '{{idNumber}}', data) || 'RD-ID-CARD';
+    const fg = el.fgColor || '#111111';
+    const bg = el.bgColor || '#FFFFFF';
+
+    if (bg && bg !== 'transparent') {
+      ctx.fillStyle = bg;
+      ctx.fillRect(el.x, el.y, el.w, el.h);
+    }
+
+    if (typeof global.qrcode === 'function') {
+      try {
+        const qr = global.qrcode(0, 'M');
+        qr.addData(value);
+        qr.make();
+        const count = qr.getModuleCount();
+        const pad = Math.min(el.w, el.h) * 0.06;
+        const size = Math.min(el.w, el.h) - pad * 2;
+        const cell = size / count;
+        const ox = el.x + (el.w - size) / 2;
+        const oy = el.y + (el.h - size) / 2;
+        ctx.fillStyle = fg;
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              ctx.fillRect(ox + c * cell, oy + r * cell, Math.ceil(cell), Math.ceil(cell));
+            }
+          }
+        }
+        return;
+      } catch { /* fallback below */ }
+    }
+
+    ctx.strokeStyle = fg;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(el.x + 4, el.y + 4, el.w - 8, el.h - 8);
+  }
+
+  function drawBarcode(ctx, el, data) {
+    const value = interpolate(el.value || '{{idNumber}}', data) || 'RD2026';
+    const fg = el.fgColor || '#111111';
+
+    if (typeof global.JsBarcode === 'function') {
+      try {
+        const off = document.createElement('canvas');
+        global.JsBarcode(off, value, {
+          format: 'CODE128',
+          lineColor: fg,
+          background: 'transparent',
+          width: 2.4,
+          height: 76,
+          displayValue: true,
+          fontSize: 15,
+          font: 'Inter, sans-serif',
+          margin: 4
+        });
+        drawImageContain(ctx, off, el.x, el.y, el.w, el.h);
+        return;
+      } catch { /* fallback below */ }
+    }
+
+    ctx.fillStyle = fg;
+    const bars = 26;
+    const bw = el.w / (bars * 2);
+    for (let i = 0; i < bars; i++) {
+      ctx.fillRect(el.x + i * bw * 2, el.y, bw * (i % 3 === 0 ? 1.4 : 0.8), el.h * 0.72);
+    }
+  }
+
+  async function renderCard(canvas, state, sideName = 'front', opts = {}) {
+    const tpl = global.RDTemplates.getById(state.templateId);
+    const dims = tpl.dimensions;
+    const side = tpl[sideName] || tpl.front;
+    const details = state.details || {};
+    const media = state.media || {};
+
+    let targetW, targetH;
+    if (opts.widthPx) {
+      targetW = Math.round(opts.widthPx);
+      targetH = Math.round((targetW * dims.heightMm) / dims.widthMm);
+    } else {
+      const dpi = opts.dpi || 300;
+      targetW = Math.round((dims.widthMm * dpi) / 25.4);
+      targetH = Math.round((dims.heightMm * dpi) / 25.4);
+    }
+
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, targetW, targetH);
+
+    ctx.save();
+    ctx.scale(targetW / dims.logicalW, targetH / dims.logicalH);
+
+    const radius = opts.clipRounded === false ? 0 : (side.borderRadius || 0);
+    roundedRectPath(ctx, 0, 0, dims.logicalW, dims.logicalH, radius);
+    ctx.clip();
+
+    ctx.fillStyle = side.bgColor || '#FFFFFF';
+    ctx.fillRect(0, 0, dims.logicalW, dims.logicalH);
+
+    const DEFAULT_LOGO_URL = 'https://i.ibb.co/v6wR9f0L/Gemini-Generated-Image-l22hn4l22hn4l22h.png';
+    const [photoImg, logoImg, sigImg] = await Promise.all([
+      loadImage(media.photo),
+      loadImage(media.logo || DEFAULT_LOGO_URL),
+      loadImage(media.signature)
+    ]);
+
+    for (const el of side.elements) {
+      ctx.save();
+      if (el.type === 'rect') {
+        roundedRectPath(ctx, el.x, el.y, el.w, el.h, el.radius || 0);
+        if (el.fill && el.fill !== 'transparent') {
+          ctx.fillStyle = el.fill;
+          ctx.fill();
+        }
+        if (el.stroke && el.stroke !== 'transparent' && (el.strokeWidth || 0) > 0) {
+          ctx.strokeStyle = el.stroke;
+          ctx.lineWidth = el.strokeWidth;
+          ctx.stroke();
+        }
+      } else if (el.type === 'line') {
+        ctx.fillStyle = el.color || '#E5E5E5';
+        ctx.fillRect(el.x, el.y, el.w, el.h || 2);
+      } else if (el.type === 'text') {
+        drawWrappedText(ctx, interpolate(el.text, details), el);
+      } else if (el.type === 'photo') {
+        const isCircle = el.shape === 'circle';
+        if (isCircle) {
+          ctx.beginPath();
+          ctx.arc(el.x + el.w / 2, el.y + el.h / 2, Math.min(el.w, el.h) / 2, 0, Math.PI * 2);
+          ctx.closePath();
+        } else {
+          roundedRectPath(ctx, el.x, el.y, el.w, el.h, el.radius || 0);
+        }
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = '#F2F2F2';
+        ctx.fillRect(el.x, el.y, el.w, el.h);
+        if (photoImg) {
+          drawImageCover(ctx, photoImg, el.x, el.y, el.w, el.h);
+        } else {
+          ctx.fillStyle = '#CCCCCC';
+          const cx = el.x + el.w / 2;
+          ctx.beginPath();
+          ctx.arc(cx, el.y + el.h * 0.38, Math.min(el.w, el.h) * 0.16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(cx, el.y + el.h * 0.88, Math.min(el.w, el.h) * 0.3, Math.PI, 0);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        if ((el.borderWidth || 0) > 0 && el.borderColor) {
+          ctx.strokeStyle = el.borderColor;
+          ctx.lineWidth = el.borderWidth;
+          if (isCircle) {
+            ctx.beginPath();
+            ctx.arc(el.x + el.w / 2, el.y + el.h / 2, Math.min(el.w, el.h) / 2, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            roundedRectPath(ctx, el.x, el.y, el.w, el.h, el.radius || 0);
+            ctx.stroke();
+          }
+        }
+      } else if (el.type === 'logo') {
+        if (logoImg) {
+          drawImageContain(ctx, logoImg, el.x, el.y, el.w, el.h);
+        } else {
+          roundedRectPath(ctx, el.x, el.y, el.w, el.h, 8);
+          ctx.fillStyle = '#F5F5F5';
+          ctx.fill();
+          ctx.strokeStyle = '#E5E5E5';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#111111';
+          ctx.font = `800 ${Math.round(Math.min(el.w, el.h) * 0.38)}px Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('RD', el.x + el.w / 2, el.y + el.h / 2);
+        }
+      } else if (el.type === 'signature') {
+        if (sigImg) {
+          drawImageContain(ctx, sigImg, el.x, el.y, el.w, el.h);
+        } else {
+          ctx.strokeStyle = el.color || '#111111';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(el.x + 12, el.y + el.h - 14);
+          ctx.bezierCurveTo(
+            el.x + el.w * 0.3, el.y + 8,
+            el.x + el.w * 0.6, el.y + el.h - 4,
+            el.x + el.w - 12, el.y + el.h * 0.4
+          );
+          ctx.stroke();
+        }
+      } else if (el.type === 'qr') {
+        drawQRCode(ctx, el, details);
+      } else if (el.type === 'barcode') {
+        drawBarcode(ctx, el, details);
+      }
+      ctx.restore();
+    }
+
+    if ((side.borderWidth || 0) > 0 && side.borderColor) {
+      roundedRectPath(ctx, 0.5, 0.5, dims.logicalW - 1, dims.logicalH - 1, radius);
+      ctx.strokeStyle = side.borderColor;
+      ctx.lineWidth = side.borderWidth;
+      ctx.stroke();
+    }
+
+    ctx.restore();
+    return canvas;
+  }
+
+  global.RDRenderer = { renderCard };
+})(window);
+
+
+// === js\cropper.js ===
+(function (global) {
+  'use strict';
+
+  let img = null;
+  let zoom = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+  let shape = 'rect';
+  let dragging = false;
+  let lastX = 0;
+  let lastY = 0;
+  let onApplyCallback = null;
+
+  const modal = () => document.getElementById('cropperModal');
+  const canvas = () => document.getElementById('cropperCanvas');
+
+  function open(dataUrl, currentShape = 'rect', onApply) {
+    if (!dataUrl) return;
+    onApplyCallback = onApply;
+    shape = currentShape || 'rect';
+    zoom = 1;
+    offsetX = 0;
+    offsetY = 0;
+
+    const zoomRange = document.getElementById('cropZoomRange');
+    if (zoomRange) zoomRange.value = '1';
+
+    updateShapeButtons();
+
+    img = new Image();
+    img.onload = () => {
+      modal().classList.remove('hidden');
+      draw();
+    };
+    img.src = dataUrl;
+  }
+
+  function close() {
+    modal().classList.add('hidden');
+    img = null;
+  }
+
+  function updateShapeButtons() {
+    const rectBtn = document.getElementById('cropShapeRect');
+    const circBtn = document.getElementById('cropShapeCircle');
+    if (rectBtn && circBtn) {
+      rectBtn.classList.toggle('active', shape === 'rect');
+      circBtn.classList.toggle('active', shape === 'circle');
+    }
+  }
+
+  function draw() {
+    const c = canvas();
+    if (!c || !img) return;
+    const ctx = c.getContext('2d');
+    const size = c.width;
+
+    ctx.clearRect(0, 0, size, size);
+    ctx.fillStyle = '#F5F5F5';
+    ctx.fillRect(0, 0, size, size);
+
+    const baseScale = Math.max(size / img.width, size / img.height);
+    const scale = baseScale * zoom;
+    const dw = img.width * scale;
+    const dh = img.height * scale;
+    const dx = (size - dw) / 2 + offsetX;
+    const dy = (size - dh) / 2 + offsetY;
+
+    ctx.save();
+    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.restore();
+
+    // Darken outside frame
+    ctx.save();
+    ctx.fillStyle = 'rgba(17, 17, 17, 0.45)';
+    ctx.beginPath();
+    ctx.rect(0, 0, size, size);
+    const pad = 24;
+    const frameSize = size - pad * 2;
+    if (shape === 'circle') {
+      ctx.arc(size / 2, size / 2, frameSize / 2, 0, Math.PI * 2, true);
+    } else {
+      ctx.rect(pad, pad, frameSize, frameSize);
+      // Reverse winding for hole
+      ctx.moveTo(pad, pad);
+      ctx.lineTo(pad, pad + frameSize);
+      ctx.lineTo(pad + frameSize, pad + frameSize);
+      ctx.lineTo(pad + frameSize, pad);
+      ctx.closePath();
+    }
+    ctx.fill('evenodd');
+
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2;
+    if (shape === 'circle') {
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, frameSize / 2, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      ctx.strokeRect(pad, pad, frameSize, frameSize);
+    }
+    ctx.restore();
+  }
+
+  function exportCropped() {
+    if (!img) return null;
+    const c = canvas();
+    const size = c.width;
+    const pad = 24;
+    const frameSize = size - pad * 2;
+    const outSize = 600; // High-res output
+    const out = document.createElement('canvas');
+    out.width = outSize;
+    out.height = outSize;
+    const ctx = out.getContext('2d');
+
+    const baseScale = Math.max(size / img.width, size / img.height);
+    const scale = baseScale * zoom;
+    const dw = img.width * scale;
+    const dh = img.height * scale;
+    const dx = (size - dw) / 2 + offsetX;
+    const dy = (size - dh) / 2 + offsetY;
+
+    const ratio = outSize / frameSize;
+    ctx.drawImage(
+      img,
+      (dx - pad) * ratio,
+      (dy - pad) * ratio,
+      dw * ratio,
+      dh * ratio
+    );
+    return out.toDataURL('image/png', 0.95);
+  }
+
+  function init() {
+    const c = canvas();
+    if (!c) return;
+
+    c.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      c.setPointerCapture(e.pointerId);
+    });
+
+    c.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      offsetX += e.clientX - lastX;
+      offsetY += e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      draw();
+    });
+
+    c.addEventListener('pointerup', () => { dragging = false; });
+    c.addEventListener('pointercancel', () => { dragging = false; });
+
+    document.getElementById('cropZoomRange')?.addEventListener('input', (e) => {
+      zoom = parseFloat(e.target.value) || 1;
+      draw();
+    });
+
+    document.getElementById('cropShapeRect')?.addEventListener('click', () => {
+      shape = 'rect';
+      updateShapeButtons();
+      draw();
+    });
+
+    document.getElementById('cropShapeCircle')?.addEventListener('click', () => {
+      shape = 'circle';
+      updateShapeButtons();
+      draw();
+    });
+
+    document.getElementById('closeCropperBtn')?.addEventListener('click', close);
+    document.getElementById('cancelCropBtn')?.addEventListener('click', close);
+    document.getElementById('applyCropBtn')?.addEventListener('click', () => {
+      const dataUrl = exportCropped();
+      if (onApplyCallback && dataUrl) {
+        onApplyCallback(dataUrl, shape);
+      }
+      close();
+    });
+  }
+
+  global.RDCropper = { init, open, close };
+})(window);
+
+
+// === js\exporter.js ===
+(function (global) {
+  'use strict';
+
+  function downloadUrl(url, filename) {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function safeName(state) {
+    const raw = state.details?.fullName || state.details?.idNumber || 'RD_ID_Card';
+    return raw.replace(/[^a-z0-9\-_]+/gi, '_').replace(/^_+|_+$/g, '');
+  }
+
+  async function renderToDataUrl(state, side, dpi = 300, clipRounded = true) {
+    const canvas = document.createElement('canvas');
+    await global.RDRenderer.renderCard(canvas, state, side, { dpi, clipRounded });
+    return canvas.toDataURL('image/png', 0.96);
+  }
+
+  async function downloadPng(state, bothSides = false) {
+    const base = safeName(state);
+    const frontUrl = await renderToDataUrl(state, 'front', 300, true);
+    downloadUrl(frontUrl, `${base}_Front_300DPI.png`);
+    if (bothSides) {
+      const backUrl = await renderToDataUrl(state, 'back', 300, true);
+      setTimeout(() => downloadUrl(backUrl, `${base}_Back_300DPI.png`), 250);
+    }
+  }
+
+  async function downloadPdf(state) {
+    if (!global.jspdf?.jsPDF) {
+      throw new Error('PDF library is still loading. Please try again in a moment.');
+    }
+    const { jsPDF } = global.jspdf;
+    const tpl = global.RDTemplates.getById(state.templateId);
+    const wMm = tpl.dimensions.widthMm;
+    const hMm = tpl.dimensions.heightMm;
+    const orientation = wMm >= hMm ? 'landscape' : 'portrait';
+
+    const pdf = new jsPDF({ orientation, unit: 'mm', format: [wMm, hMm] });
+    const frontImg = await renderToDataUrl(state, 'front', 300, false);
+    pdf.addImage(frontImg, 'PNG', 0, 0, wMm, hMm);
+
+    pdf.addPage([wMm, hMm], orientation);
+    const backImg = await renderToDataUrl(state, 'back', 300, false);
+    pdf.addImage(backImg, 'PNG', 0, 0, wMm, hMm);
+
+    pdf.save(`${safeName(state)}_Print_300DPI.pdf`);
+  }
+
+  function drawCropMarks(pdf, x, y, w, h, len = 3, gap = 1) {
+    pdf.setDrawColor(17, 17, 17);
+    pdf.setLineWidth(0.2);
+    pdf.line(x - gap - len, y, x - gap, y);
+    pdf.line(x, y - gap - len, x, y - gap);
+    pdf.line(x + w + gap, y, x + w + gap + len, y);
+    pdf.line(x + w, y - gap - len, x + w, y - gap);
+    pdf.line(x - gap - len, y + h, x - gap, y + h);
+    pdf.line(x, y + h + gap, x, y + h + gap + len);
+    pdf.line(x + w + gap, y + h, x + w + gap + len, y + h);
+    pdf.line(x + w, y + h + gap, x + w, y + h + gap + len);
+  }
+
+  async function downloadA4Sheet(state) {
+    if (!global.jspdf?.jsPDF) {
+      throw new Error('PDF library is still loading. Please try again in a moment.');
+    }
+    const { jsPDF } = global.jspdf;
+    const tpl = global.RDTemplates.getById(state.templateId);
+    const wMm = tpl.dimensions.widthMm;
+    const hMm = tpl.dimensions.heightMm;
+
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const frontImg = await renderToDataUrl(state, 'front', 300, false);
+    const backImg = await renderToDataUrl(state, 'back', 300, false);
+
+    // Place Front and Back cleanly centered on A4 with crop marks
+    const marginX = (210 - wMm) / 2;
+    const topY = 28;
+    const secondY = topY + hMm + 22;
+
+    pdf.setFontSize(10);
+    pdf.setTextColor(102, 102, 102);
+    pdf.text('RD ID CARD â€” 300 DPI Print Sheet (CR80 Standard)', 105, 16, { align: 'center' });
+
+    pdf.addImage(frontImg, 'PNG', marginX, topY, wMm, hMm);
+    drawCropMarks(pdf, marginX, topY, wMm, hMm);
+
+    if (secondY + hMm < 280) {
+      pdf.addImage(backImg, 'PNG', marginX, secondY, wMm, hMm);
+      drawCropMarks(pdf, marginX, secondY, wMm, hMm);
+    } else {
+      pdf.addPage('a4', 'portrait');
+      pdf.addImage(backImg, 'PNG', marginX, topY, wMm, hMm);
+      drawCropMarks(pdf, marginX, topY, wMm, hMm);
+    }
+
+    pdf.save(`${safeName(state)}_A4_PrintSheet.pdf`);
+  }
+
+  global.RDExporter = {
+    downloadPng,
+    downloadPdf,
+    downloadA4Sheet
+  };
+})(window);
+
+
+// === js\app.js ===
+(function (global) {
+  'use strict';
+
+  const DRAFT_KEY = 'rd_idcard_draft_v2';
+  const SAVED_KEY = 'rd_idcard_saved_v2';
+
+  let currentStep = 1;
+  let liveSide = 'front';
+  let rawPhotoUrl = null;
+
+  function todayIso() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function addMonthsIso(isoDate, months) {
+    if (!isoDate) return '';
+    const parts = isoDate.split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return '';
+    const [y, m, d] = parts;
+    const targetMonthIndex = (m - 1) + Number(months || 0);
+    const targetYear = y + Math.floor(targetMonthIndex / 12);
+    const normMonth = ((targetMonthIndex % 12) + 12) % 12;
+    const lastDayOfTargetMonth = new Date(targetYear, normMonth + 1, 0).getDate();
+    const finalDay = Math.min(d, lastDayOfTargetMonth);
+    return `${targetYear}-${String(normMonth + 1).padStart(2, '0')}-${String(finalDay).padStart(2, '0')}`;
+  }
+
+  function formatPrettyDate(isoOrStr) {
+    if (!isoOrStr) return '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(isoOrStr)) return isoOrStr;
+    const [y, m, d] = isoOrStr.split('-').map(Number);
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${String(d).padStart(2, '0')} ${months[m - 1]} ${y}`;
+  }
+
+  function createEmptyState() {
+    const joinIso = todayIso();
+    return {
+      id: null,
+      templateId: 'classic',
+      details: {
+        fullName: '',
+        idNumber: '',
+        designation: '',
+        department: '',
+        phone: '',
+        email: '',
+        dob: '',
+        joiningDate: joinIso,
+        validityMonths: 12,
+        expiryDate: addMonthsIso(joinIso, 12),
+        address: '',
+        orgName: 'RD Classes',
+        orgAddress: ''
+      },
+      media: {
+        photo: null,
+        logo: null,
+        signature: null
+      }
+    };
+  }
+
+  let state = loadDraft();
+
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return createEmptyState();
+      const parsed = JSON.parse(raw);
+      const base = createEmptyState();
+      return {
+        ...base,
+        ...parsed,
+        details: { ...base.details, ...(parsed.details || {}) },
+        media: { ...base.media, ...(parsed.media || {}) }
+      };
+    } catch {
+      return createEmptyState();
+    }
+  }
+
+  function saveDraft() {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore quota exceeded on large images in draft
+    }
+  }
+
+  function getSavedCards() {
+    try {
+      const raw = localStorage.getItem(SAVED_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function setSavedCards(list) {
+    localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+    updateSavedCount();
+  }
+
+  function updateSavedCount() {
+    const badge = document.getElementById('savedCountBadge');
+    if (badge) badge.textContent = getSavedCards().length;
+  }
+
+  function toast(msg) {
+    const box = document.getElementById('toastContainer');
+    if (!box) return;
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+  }
+
+  // ==================== STEP NAVIGATION & VALIDATION ====================
+  function goToStep(step) {
+    currentStep = step;
+    document.querySelectorAll('.step-panel').forEach((p) => {
+      p.classList.toggle('active', p.id === `step-${step}`);
+    });
+    document.querySelectorAll('.step-pill').forEach((pill) => {
+      const s = parseInt(pill.dataset.step, 10);
+      pill.classList.toggle('active', s === step);
+      pill.classList.toggle('completed', s < step);
+    });
+
+    const layout = document.getElementById('wizardLayout');
+    const previewPanel = document.getElementById('livePreviewPanel');
+    const isFinal = step === 4;
+    layout.classList.toggle('full-width', isFinal);
+    previewPanel.classList.toggle('hidden', isFinal);
+
+    if (step === 3) renderTemplatesGrid();
+    if (step === 4) renderFinalStep();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function clearErrors() {
+    document.querySelectorAll('.field-error').forEach((e) => { e.textContent = ''; });
+    document.querySelectorAll('.input-lg').forEach((i) => i.classList.remove('invalid'));
+  }
+
+  function setFieldError(field, msg) {
+    const inp = document.getElementById(`f_${field}`);
+    const err = document.getElementById(`err_${field}`);
+    if (inp) inp.classList.add('invalid');
+    if (err) err.textContent = msg;
+  }
+
+  function validateStep1() {
+    clearErrors();
+    let ok = true;
+    const { fullName, idNumber, email, phone } = state.details;
+
+    if (!fullName.trim()) {
+      setFieldError('fullName', 'Full Name is required.');
+      ok = false;
+    }
+    if (!idNumber.trim()) {
+      setFieldError('idNumber', 'ID / Roll Number is required.');
+      ok = false;
+    }
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setFieldError('email', 'Please enter a valid email address.');
+      ok = false;
+    }
+    if (phone.trim() && !/^[+\d\s\-()]{6,20}$/.test(phone.trim())) {
+      setFieldError('phone', 'Please enter a valid phone number.');
+      ok = false;
+    }
+    if (!ok) toast('Please fix the highlighted fields.');
+    return ok;
+  }
+
+  function validateStep2() {
+    clearErrors();
+    if (!state.details.orgName.trim()) {
+      setFieldError('orgName', 'Organization Name is required.');
+      toast('Please enter an Organization Name.');
+      return false;
+    }
+    return true;
+  }
+
+  // ==================== AUTOMATIC LIVE PREVIEW ====================
+  function getPreviewState() {
+    const joinIso = state.details.joiningDate || todayIso();
+    const months = Math.max(1, parseInt(state.details.validityMonths, 10) || 12);
+    const expIso = state.details.expiryDate || addMonthsIso(joinIso, months);
+
+    // Provide clean sample fallbacks when fields are still blank so preview always looks sharp
+    return {
+      ...state,
+      details: {
+        fullName: state.details.fullName || 'Your Full Name',
+        idNumber: state.details.idNumber || 'RD-2026-001',
+        designation: state.details.designation || 'Member / Student',
+        department: state.details.department || 'Department / Class',
+        phone: state.details.phone || '+91 98765 43210',
+        email: state.details.email || 'name@organization.com',
+        dob: formatPrettyDate(state.details.dob) || '01 Jan 2005',
+        joiningDate: formatPrettyDate(joinIso),
+        expiryDate: formatPrettyDate(expIso),
+        address: state.details.address || 'City, State',
+        orgName: state.details.orgName || 'RD Classes',
+        orgAddress: state.details.orgAddress || 'Organization Address'
+      }
+    };
+  }
+
+  function animateLivePreview() {
+    const canvas = document.getElementById('livePreviewCanvas');
+    if (!canvas) return;
+    canvas.classList.remove('card-animate');
+    void canvas.offsetWidth;
+    canvas.classList.add('card-animate');
+  }
+
+  async function updateLivePreview() {
+    const canvas = document.getElementById('livePreviewCanvas');
+    if (!canvas) return;
+    const tpl = global.RDTemplates.getById(state.templateId);
+    const lbl = document.getElementById('liveTemplateLabel');
+    if (lbl) lbl.textContent = `${tpl.name} Â· ${tpl.tag} (CR80)`;
+
+    await global.RDRenderer.renderCard(canvas, getPreviewState(), liveSide, { widthPx: 520 });
+    if (currentStep === 4) {
+      renderFinalCanvases();
+    }
+  }
+
+  async function renderFinalCanvases() {
+    const front = document.getElementById('finalFrontCanvas');
+    const back = document.getElementById('finalBackCanvas');
+    const pState = getPreviewState();
+    if (front) await global.RDRenderer.renderCard(front, pState, 'front', { widthPx: 640 });
+    if (back) await global.RDRenderer.renderCard(back, pState, 'back', { widthPx: 640 });
+  }
+
+  function renderTemplatesGrid() {
+    const grid = document.getElementById('templatesGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    const pState = getPreviewState();
+
+    global.RDTemplates.TEMPLATES.forEach((tpl) => {
+      const card = document.createElement('div');
+      card.className = `tpl-card ${tpl.id === state.templateId ? 'selected' : ''}`;
+      card.innerHTML = `
+        <div class="tpl-thumb"><canvas></canvas></div>
+        <div class="tpl-info">
+          <span class="tpl-name">${tpl.name}</span>
+          <span class="tpl-tag">${tpl.tag}</span>
+        </div>
+      `;
+      card.addEventListener('click', () => {
+        state.templateId = tpl.id;
+        saveDraft();
+        renderTemplatesGrid();
+        animateLivePreview();
+        updateLivePreview();
+        toast(`Applied "${tpl.name}" template`);
+      });
+      grid.appendChild(card);
+      const c = card.querySelector('canvas');
+      global.RDRenderer.renderCard(c, { ...pState, templateId: tpl.id }, 'front', { widthPx: 280 });
+    });
+  }
+
+  function renderFinalStep() {
+    const chips = document.getElementById('quickTemplateChips');
+    if (chips) {
+      chips.innerHTML = '';
+      global.RDTemplates.TEMPLATES.forEach((tpl) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `chip-btn ${tpl.id === state.templateId ? 'active' : ''}`;
+        btn.textContent = tpl.name;
+        btn.addEventListener('click', () => {
+          state.templateId = tpl.id;
+          saveDraft();
+          renderFinalStep();
+          updateLivePreview();
+        });
+        chips.appendChild(btn);
+      });
+    }
+    renderFinalCanvases();
+  }
+
+  // ==================== FORM & IMAGE BINDINGS ====================
+  const FIELD_KEYS = [
+    'fullName', 'idNumber', 'designation', 'department',
+    'phone', 'email', 'dob', 'joiningDate', 'validityMonths',
+    'address', 'orgName', 'orgAddress'
+  ];
+
+  function recalculateExpiry(triggerPulse = true) {
+    const joinIso = state.details.joiningDate || todayIso();
+    state.details.joiningDate = joinIso;
+    const months = Math.min(120, Math.max(1, parseInt(state.details.validityMonths, 10) || 12));
+    state.details.validityMonths = months;
+
+    const expIso = addMonthsIso(joinIso, months);
+    state.details.expiryDate = expIso;
+
+    const valEl = document.getElementById('expiryDisplayValue');
+    const noteEl = document.getElementById('expiryDurationNote');
+    const boxEl = document.getElementById('expiryAutoBox');
+    if (valEl) valEl.textContent = formatPrettyDate(expIso) || 'â€”';
+    if (noteEl) noteEl.textContent = `Valid for ${months} ${months === 1 ? 'month' : 'months'}`;
+
+    document.querySelectorAll('#monthPresets .preset-pill').forEach((pill) => {
+      pill.classList.toggle('active', parseInt(pill.dataset.months, 10) === months);
+    });
+
+    if (triggerPulse && boxEl) {
+      boxEl.classList.remove('pulse');
+      void boxEl.offsetWidth;
+      boxEl.classList.add('pulse');
+    }
+  }
+
+  function syncFormInputsFromState() {
+    FIELD_KEYS.forEach((k) => {
+      const inp = document.getElementById(`f_${k}`);
+      if (inp) inp.value = state.details[k] ?? '';
+    });
+    recalculateExpiry(false);
+    updateUploadThumb('photo', state.media.photo);
+    updateUploadThumb('logo', state.media.logo);
+    updateUploadThumb('sig', state.media.signature);
+  }
+
+  function updateUploadThumb(kind, dataUrl) {
+    const img = document.getElementById(`${kind}PreviewThumb`);
+    const ph = document.getElementById(`${kind}Placeholder`);
+    if (!img || !ph) return;
+    if (dataUrl) {
+      img.src = dataUrl;
+      img.classList.remove('hidden');
+      ph.classList.add('hidden');
+    } else {
+      img.classList.add('hidden');
+      ph.classList.remove('hidden');
+    }
+  }
+
+  function readImageFile(file, maxDim = 1000) {
+    return new Promise((resolve, reject) => {
+      const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
+      if (!allowed.includes(file.type)) {
+        reject(new Error('Please upload a JPG, PNG, or WEBP image.'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (file.type === 'image/svg+xml') {
+          resolve(reader.result);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          if (scale === 1) {
+            resolve(reader.result);
+            return;
+          }
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/png', 0.92));
+        };
+        img.src = reader.result;
+      };
+      reader.onerror = () => reject(new Error('Could not read image file.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function setupDropArea(kind, stateKey, allowCrop = false) {
+    const area = document.getElementById(`${kind}DropArea`);
+    const inp = document.getElementById(`${kind}Input`);
+    if (!area || !inp) return;
+
+    const process = async (file) => {
+      try {
+        const url = await readImageFile(file, 1000);
+        if (allowCrop) rawPhotoUrl = url;
+        state.media[stateKey] = url;
+        updateUploadThumb(kind, url);
+        saveDraft();
+        updateLivePreview();
+        toast('Image uploaded');
+      } catch (err) {
+        toast(err.message);
+      }
+    };
+
+    area.addEventListener('click', () => inp.click());
+    area.addEventListener('dragover', (e) => { e.preventDefault(); area.classList.add('dragover'); });
+    area.addEventListener('dragleave', () => area.classList.remove('dragover'));
+    area.addEventListener('drop', (e) => {
+      e.preventDefault();
+      area.classList.remove('dragover');
+      const f = e.dataTransfer?.files?.[0];
+      if (f) process(f);
+    });
+    inp.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (f) process(f);
+      e.target.value = '';
+    });
+  }
+
+  // ==================== SAVED CARDS MODAL ====================
+  function renderSavedModal() {
+    const grid = document.getElementById('savedCardsGrid');
+    if (!grid) return;
+    const list = getSavedCards();
+    grid.innerHTML = '';
+
+    if (!list.length) {
+      grid.innerHTML = '<p class="helper-text">No saved cards yet. Complete a card and click "Save Card" in Step 4.</p>';
+      return;
+    }
+
+    list.forEach((item) => {
+      const el = document.createElement('div');
+      el.className = 'saved-item';
+      const tpl = global.RDTemplates.getById(item.templateId);
+      el.innerHTML = `
+        <div class="saved-item-title">${escapeHtml(item.details?.fullName || 'Untitled')}</div>
+        <div class="saved-item-meta">${escapeHtml(item.details?.idNumber || '')} Â· ${tpl.name}</div>
+        <div class="saved-item-meta">${new Date(item.savedAt).toLocaleDateString()}</div>
+        <div class="saved-item-actions">
+          <button type="button" class="btn btn-primary" style="flex:1;padding:6px 10px;font-size:12.5px" data-act="load">Load</button>
+          <button type="button" class="btn btn-secondary" style="padding:6px 10px;font-size:12.5px" data-act="del">Delete</button>
+        </div>
+      `;
+      el.querySelector('[data-act="load"]').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(item));
+        rawPhotoUrl = state.media?.photo || null;
+        syncFormInputsFromState();
+        saveDraft();
+        updateLivePreview();
+        document.getElementById('savedModal').classList.add('hidden');
+        goToStep(4);
+        toast('Loaded saved ID card');
+      });
+      el.querySelector('[data-act="del"]').addEventListener('click', () => {
+        const next = getSavedCards().filter((x) => x.id !== item.id);
+        setSavedCards(next);
+        renderSavedModal();
+        toast('Saved card deleted');
+      });
+      grid.appendChild(el);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  function init() {
+    // Dismiss Welcome Circle Logo Screen after loader animation
+    const welcome = document.getElementById('welcomeScreen');
+    if (welcome) {
+      const dismissWelcome = () => welcome.classList.add('hide');
+      setTimeout(dismissWelcome, 1650);
+      welcome.addEventListener('click', dismissWelcome);
+    }
+
+    global.RDCropper.init();
+    syncFormInputsFromState();
+    updateSavedCount();
+    updateLivePreview();
+
+    // Live input binding
+    FIELD_KEYS.forEach((k) => {
+      const inp = document.getElementById(`f_${k}`);
+      if (!inp) return;
+      inp.addEventListener('input', (e) => {
+        state.details[k] = e.target.value;
+        inp.classList.remove('invalid');
+        const err = document.getElementById(`err_${k}`);
+        if (err) err.textContent = '';
+        if (k === 'joiningDate' || k === 'validityMonths') {
+          recalculateExpiry(true);
+        }
+        saveDraft();
+        updateLivePreview();
+      });
+    });
+
+    // Validity Months Stepper & Presets
+    const setMonths = (val) => {
+      const m = Math.min(120, Math.max(1, parseInt(val, 10) || 1));
+      state.details.validityMonths = m;
+      const inp = document.getElementById('f_validityMonths');
+      if (inp) inp.value = m;
+      recalculateExpiry(true);
+      saveDraft();
+      updateLivePreview();
+    };
+
+    document.getElementById('decMonthsBtn')?.addEventListener('click', () => {
+      setMonths((parseInt(state.details.validityMonths, 10) || 12) - 1);
+    });
+    document.getElementById('incMonthsBtn')?.addEventListener('click', () => {
+      setMonths((parseInt(state.details.validityMonths, 10) || 12) + 1);
+    });
+    document.querySelectorAll('#monthPresets .preset-pill').forEach((pill) => {
+      pill.addEventListener('click', () => setMonths(pill.dataset.months));
+    });
+
+    // Uploads
+    setupDropArea('photo', 'photo', true);
+    setupDropArea('logo', 'logo', false);
+    setupDropArea('sig', 'signature', false);
+
+    document.getElementById('adjustPhotoBtn')?.addEventListener('click', () => {
+      const src = rawPhotoUrl || state.media.photo;
+      if (!src) {
+        document.getElementById('photoInput').click();
+        return;
+      }
+      global.RDCropper.open(src, 'rect', (cropped) => {
+        state.media.photo = cropped;
+        updateUploadThumb('photo', cropped);
+        saveDraft();
+        updateLivePreview();
+      });
+    });
+
+    document.getElementById('clearPhotoBtn')?.addEventListener('click', () => {
+      state.media.photo = null;
+      rawPhotoUrl = null;
+      updateUploadThumb('photo', null);
+      saveDraft();
+      updateLivePreview();
+    });
+    document.getElementById('clearLogoBtn')?.addEventListener('click', () => {
+      state.media.logo = null;
+      updateUploadThumb('logo', null);
+      saveDraft();
+      updateLivePreview();
+    });
+    document.getElementById('clearSigBtn')?.addEventListener('click', () => {
+      state.media.signature = null;
+      updateUploadThumb('sig', null);
+      saveDraft();
+      updateLivePreview();
+    });
+
+    // Live preview front/back toggle
+    document.getElementById('liveFrontBtn')?.addEventListener('click', () => {
+      liveSide = 'front';
+      document.getElementById('liveFrontBtn').classList.add('active');
+      document.getElementById('liveBackBtn').classList.remove('active');
+      animateLivePreview();
+      updateLivePreview();
+    });
+    document.getElementById('liveBackBtn')?.addEventListener('click', () => {
+      liveSide = 'back';
+      document.getElementById('liveBackBtn').classList.add('active');
+      document.getElementById('liveFrontBtn').classList.remove('active');
+      animateLivePreview();
+      updateLivePreview();
+    });
+
+    // Stepper navigation
+    document.querySelectorAll('.step-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = parseInt(pill.dataset.step, 10);
+        if (target > 1 && currentStep === 1 && !validateStep1()) return;
+        if (target > 2 && currentStep <= 2 && !validateStep2()) return;
+        goToStep(target);
+      });
+    });
+
+    document.getElementById('nextToStep2')?.addEventListener('click', () => {
+      if (validateStep1()) goToStep(2);
+    });
+    document.getElementById('backToStep1')?.addEventListener('click', () => goToStep(1));
+    document.getElementById('nextToStep3')?.addEventListener('click', () => {
+      if (validateStep2()) goToStep(3);
+    });
+    document.getElementById('backToStep2')?.addEventListener('click', () => goToStep(2));
+    document.getElementById('nextToStep4')?.addEventListener('click', () => goToStep(4));
+    document.getElementById('backToStep3')?.addEventListener('click', () => goToStep(3));
+    document.getElementById('editDetailsBtn')?.addEventListener('click', () => goToStep(1));
+
+    // Sample data helper
+    document.getElementById('fillDemoBtn')?.addEventListener('click', () => {
+      const joinIso = todayIso();
+      state.details = {
+        fullName: 'Aarav Sharma',
+        idNumber: 'RD-2026-0412',
+        designation: 'Senior Student',
+        department: 'Class XII â€” Science',
+        phone: '+91 98765 43210',
+        email: 'aarav.sharma@rdclasses.edu',
+        dob: '2008-08-14',
+        joiningDate: joinIso,
+        validityMonths: 12,
+        expiryDate: addMonthsIso(joinIso, 12),
+        address: '42 Civil Lines, New Delhi',
+        orgName: 'RD Classes',
+        orgAddress: '120 Academic Square, Sector 18, New Delhi'
+      };
+      clearErrors();
+      syncFormInputsFromState();
+      recalculateExpiry(true);
+      saveDraft();
+      updateLivePreview();
+      toast('Sample details filled');
+    });
+
+    // Reset / Create Another
+    const resetAll = () => {
+      state = createEmptyState();
+      rawPhotoUrl = null;
+      clearErrors();
+      syncFormInputsFromState();
+      saveDraft();
+      updateLivePreview();
+      goToStep(1);
+    };
+    document.getElementById('resetWizardBtn')?.addEventListener('click', () => {
+      resetAll();
+      toast('Started fresh');
+    });
+    document.getElementById('createAnotherBtn')?.addEventListener('click', resetAll);
+
+    // Save Card to LocalStorage
+    document.getElementById('saveCardBtn')?.addEventListener('click', () => {
+      if (!validateStep1() || !validateStep2()) return;
+      const list = getSavedCards();
+      const record = {
+        ...JSON.parse(JSON.stringify(state)),
+        id: state.id || `card_${Date.now().toString(36)}`,
+        savedAt: Date.now()
+      };
+      state.id = record.id;
+      const idx = list.findIndex((x) => x.id === record.id);
+      if (idx >= 0) list[idx] = record;
+      else list.unshift(record);
+
+      try {
+        setSavedCards(list);
+        toast('ID card saved locally');
+      } catch {
+        toast('Storage full â€” try removing older saved cards.');
+      }
+    });
+
+    // Saved Cards Modal
+    document.getElementById('openSavedBtn')?.addEventListener('click', () => {
+      renderSavedModal();
+      document.getElementById('savedModal').classList.remove('hidden');
+    });
+    document.getElementById('closeSavedBtn')?.addEventListener('click', () => {
+      document.getElementById('savedModal').classList.add('hidden');
+    });
+
+    // Step 4 Exports (300 DPI)
+    document.getElementById('dlPngFrontBtn')?.addEventListener('click', async () => {
+      await global.RDExporter.downloadPng(getPreviewState(), false);
+      toast('Downloaded Front PNG (300 DPI)');
+    });
+    document.getElementById('dlPngBothBtn')?.addEventListener('click', async () => {
+      await global.RDExporter.downloadPng(getPreviewState(), true);
+      toast('Downloaded Front & Back PNGs (300 DPI)');
+    });
+    document.getElementById('dlPdfBtn')?.addEventListener('click', async () => {
+      try {
+        await global.RDExporter.downloadPdf(getPreviewState());
+        toast('Downloaded Print-Ready PDF (300 DPI)');
+      } catch (err) {
+        toast(err.message);
+      }
+    });
+    document.getElementById('dlA4PdfBtn')?.addEventListener('click', async () => {
+      try {
+        await global.RDExporter.downloadA4Sheet(getPreviewState());
+        toast('Downloaded A4 Print Sheet PDF');
+      } catch (err) {
+        toast(err.message);
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})(window);
+
+  </script>
+</head>
+<body>
+  <!-- Welcome Circle Logo Screen -->
+  <div class="welcome-screen" id="welcomeScreen" aria-label="Welcome">
+    <div class="welcome-content">
+      <div class="welcome-logo-ring">
+        <img
+          src="https://i.ibb.co/v6wR9f0L/Gemini-Generated-Image-l22hn4l22hn4l22h.png"
+          alt="RD ID CARD Logo"
+          class="welcome-logo-img"
+        />
+      </div>
+      <div class="welcome-title">RD ID CARD</div>
+      <div class="welcome-sub">Automatic ID Card Generator</div>
+      <div class="loader" aria-label="Loading"></div>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <!-- Top SaaS Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img
+            src="https://i.ibb.co/v6wR9f0L/Gemini-Generated-Image-l22hn4l22hn4l22h.png"
+            alt="RD Logo"
+            class="header-logo"
+          />
+          <div>
+            <div class="brand-title">RD ID CARD</div>
+            <div class="brand-sub">Automatic ID Card Generator</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="openSavedBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>Saved Cards</span>
+            <span class="pill-count" id="savedCountBadge">0</span>
+          </button>
+          <button class="btn btn-ghost" id="resetWizardBtn">Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 4-Step Progress Stepper -->
+    <nav class="stepper-bar" aria-label="ID Card Creation Steps">
+      <div class="stepper-inner">
+        <button class="step-pill active" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-text">Personal Details</span>
+        </button>
+        <div class="step-connector"></div>
+        <button class="step-pill" data-step="2">
+          <span class="step-num">2</span>
+          <span class="step-text">Upload</span>
+        </button>
+        <div class="step-connector"></div>
+        <button class="step-pill" data-step="3">
+          <span class="step-num">3</span>
+          <span class="step-text">Templates</span>
+        </button>
+        <div class="step-connector"></div>
+        <button class="step-pill" data-step="4">
+          <span class="step-num">4</span>
+          <span class="step-text">Final Preview</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="main-container">
+      <div class="wizard-layout" id="wizardLayout">
+        <!-- LEFT COLUMN: WIZARD STEPS -->
+        <section class="wizard-card">
+
+          <!-- ==================== STEP 1: PERSONAL DETAILS ==================== -->
+          <div class="step-panel active" id="step-1">
+            <div class="step-header">
+              <span class="step-eyebrow">Step 1 of 4</span>
+              <h1>Personal Details</h1>
+              <p>Enter the cardholder's information. Your ID card updates automatically as you type.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="f_fullName">Full Name <span class="req">*</span></label>
+                <input type="text" id="f_fullName" class="input-lg" placeholder="e.g. Aarav Sharma" autocomplete="name" />
+                <span class="field-error" id="err_fullName"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="f_idNumber">ID / Roll Number <span class="req">*</span></label>
+                <input type="text" id="f_idNumber" class="input-lg" placeholder="e.g. RD-2026-0412" />
+                <span class="field-error" id="err_idNumber"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="f_designation">Designation</label>
+                <input type="text" id="f_designation" class="input-lg" placeholder="e.g. Student / Senior Developer" />
+              </div>
+
+              <div class="form-field">
+                <label for="f_department">Department / Class</label>
+                <input type="text" id="f_department" class="input-lg" placeholder="e.g. Class XII â€” Science / Engineering" />
+              </div>
+
+              <div class="form-field">
+                <label for="f_phone">Phone</label>
+                <input type="tel" id="f_phone" class="input-lg" placeholder="e.g. +91 98765 43210" />
+                <span class="field-error" id="err_phone"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="f_email">Email</label>
+                <input type="email" id="f_email" class="input-lg" placeholder="e.g. aarav@rdclasses.edu" />
+                <span class="field-error" id="err_email"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="f_dob">Date of Birth</label>
+                <input type="date" id="f_dob" class="input-lg" />
+              </div>
+
+              <div class="form-field">
+                <label for="f_joiningDate">Joining Date</label>
+                <input type="date" id="f_joiningDate" class="input-lg" />
+              </div>
+
+              <div class="form-field full-span">
+                <div class="validity-card">
+                  <div class="validity-row">
+                    <div class="validity-input-col">
+                      <label for="f_validityMonths">Expires After (Months)</label>
+                      <div class="month-stepper">
+                        <button type="button" class="stepper-btn" id="decMonthsBtn" aria-label="Decrease months">âˆ’</button>
+                        <input type="number" id="f_validityMonths" class="input-lg month-num-input" min="1" max="120" value="12" />
+                        <button type="button" class="stepper-btn" id="incMonthsBtn" aria-label="Increase months">+</button>
+                      </div>
+                      <div class="month-presets" id="monthPresets">
+                        <button type="button" class="preset-pill" data-months="3">3M</button>
+                        <button type="button" class="preset-pill" data-months="6">6M</button>
+                        <button type="button" class="preset-pill active" data-months="12">12M</button>
+                        <button type="button" class="preset-pill" data-months="24">24M</button>
+                        <button type="button" class="preset-pill" data-months="36">36M</button>
+                      </div>
+                    </div>
+
+                    <div class="expiry-auto-box" id="expiryAutoBox">
+                      <span class="expiry-label">Auto-Detected Expiry Date</span>
+                      <div class="expiry-value" id="expiryDisplayValue">â€”</div>
+                      <span class="expiry-sub" id="expiryDurationNote">Valid for 12 months</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field full-span">
+                <label for="f_address">Address</label>
+                <input type="text" id="f_address" class="input-lg" placeholder="e.g. 42 Civil Lines, New Delhi" />
+              </div>
+            </div>
+
+            <div class="step-footer">
+              <button class="btn btn-ghost" id="fillDemoBtn" type="button">Fill Sample Data</button>
+              <button class="btn btn-primary btn-lg" id="nextToStep2" type="button">Continue to Upload â†’</button>
+            </div>
+          </div>
+
+          <!-- ==================== STEP 2: UPLOAD ==================== -->
+          <div class="step-panel" id="step-2">
+            <div class="step-header">
+              <span class="step-eyebrow">Step 2 of 4</span>
+              <h1>Upload &amp; Organization</h1>
+              <p>Add a profile photo, organization details, and an optional signature. Everything is processed locally.</p>
+            </div>
+
+            <div class="upload-grid">
+              <!-- Profile Photo -->
+              <div class="upload-box">
+                <label>Profile Photo</label>
+                <div class="drop-area" id="photoDropArea">
+                  <img id="photoPreviewThumb" class="thumb-img hidden" alt="Profile Preview" />
+                  <div class="drop-placeholder" id="photoPlaceholder">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>Click or drop photo</span>
+                    <small>JPG, PNG or WEBP</small>
+                  </div>
+                  <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden />
+                </div>
+                <div class="upload-actions">
+                  <button type="button" class="btn-link" id="adjustPhotoBtn">Adjust / Crop</button>
+                  <button type="button" class="btn-link danger" id="clearPhotoBtn">Remove</button>
+                </div>
+              </div>
+
+              <!-- Organization Logo -->
+              <div class="upload-box">
+                <label>Organization Logo</label>
+                <div class="drop-area" id="logoDropArea">
+                  <img id="logoPreviewThumb" class="thumb-img contain hidden" alt="Logo Preview" />
+                  <div class="drop-placeholder" id="logoPlaceholder">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    <span>Click or drop logo</span>
+                    <small>PNG, SVG or JPG</small>
+                  </div>
+                  <input type="file" id="logoInput" accept="image/jpeg,image/png,image/webp,image/svg+xml" hidden />
+                </div>
+                <div class="upload-actions">
+                  <button type="button" class="btn-link danger" id="clearLogoBtn">Remove</button>
+                </div>
+              </div>
+
+              <!-- Optional Signature -->
+              <div class="upload-box">
+                <label>Signature <span class="opt">(Optional)</span></label>
+                <div class="drop-area" id="sigDropArea">
+                  <img id="sigPreviewThumb" class="thumb-img contain hidden" alt="Signature Preview" />
+                  <div class="drop-placeholder" id="sigPlaceholder">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                    <span>Upload signature</span>
+                    <small>Transparent PNG ideal</small>
+                  </div>
+                  <input type="file" id="sigInput" accept="image/jpeg,image/png,image/webp,image/svg+xml" hidden />
+                </div>
+                <div class="upload-actions">
+                  <button type="button" class="btn-link danger" id="clearSigBtn">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid mt-20">
+              <div class="form-field full-span">
+                <label for="f_orgName">Organization Name <span class="req">*</span></label>
+                <input type="text" id="f_orgName" class="input-lg" placeholder="e.g. RD Classes" />
+                <span class="field-error" id="err_orgName"></span>
+              </div>
+
+              <div class="form-field full-span">
+                <label for="f_orgAddress">Organization Address</label>
+                <input type="text" id="f_orgAddress" class="input-lg" placeholder="e.g. 120 Academic Square, Sector 18, New Delhi" />
+              </div>
+            </div>
+
+            <div class="step-footer">
+              <button class="btn btn-secondary btn-lg" id="backToStep1" type="button">â† Back</button>
+              <button class="btn btn-primary btn-lg" id="nextToStep3" type="button">Choose Template â†’</button>
+            </div>
+          </div>
+
+          <!-- ==================== STEP 3: TEMPLATES ==================== -->
+          <div class="step-panel" id="step-3">
+            <div class="step-header">
+              <span class="step-eyebrow">Step 3 of 4</span>
+              <h1>Select a Template</h1>
+              <p>Each template features a distinct professional layout. Click any design to apply it instantly.</p>
+            </div>
+
+            <div class="templates-grid" id="templatesGrid">
+              <!-- Populated automatically with live canvas previews -->
+            </div>
+
+            <div class="step-footer">
+              <button class="btn btn-secondary btn-lg" id="backToStep2" type="button">â† Back</button>
+              <button class="btn btn-primary btn-lg" id="nextToStep4" type="button">Generate Final Preview â†’</button>
+            </div>
+          </div>
+
+          <!-- ==================== STEP 4: FINAL PREVIEW ==================== -->
+          <div class="step-panel" id="step-4">
+            <div class="final-header">
+              <div>
+                <span class="step-eyebrow">Step 4 of 4 Â· Ready for Print</span>
+                <h1>Your ID Card is Ready</h1>
+                <p>Switch templates anytime, edit details, save locally, or export at 300 DPI.</p>
+              </div>
+              <div class="final-top-actions">
+                <button class="btn btn-secondary" id="editDetailsBtn" type="button">Edit Details</button>
+                <button class="btn btn-secondary" id="saveCardBtn" type="button">Save Card</button>
+              </div>
+            </div>
+
+            <!-- Quick Template Switcher Bar -->
+            <div class="quick-switch-bar">
+              <span class="quick-switch-label">Template:</span>
+              <div class="quick-chips" id="quickTemplateChips"></div>
+            </div>
+
+            <!-- Front & Back Automatic Showcase -->
+            <div class="final-cards-showcase">
+              <div class="final-card-col">
+                <div class="side-badge">Front Side</div>
+                <div class="final-canvas-wrap">
+                  <canvas id="finalFrontCanvas"></canvas>
+                </div>
+              </div>
+              <div class="final-card-col">
+                <div class="side-badge">Back Side</div>
+                <div class="final-canvas-wrap">
+                  <canvas id="finalBackCanvas"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Export & Print Actions -->
+            <div class="export-bar">
+              <div class="export-group">
+                <button class="btn btn-primary btn-lg" id="dlPngFrontBtn" type="button">Download PNG (Front Â· 300 DPI)</button>
+                <button class="btn btn-secondary btn-lg" id="dlPngBothBtn" type="button">Download PNG (Front + Back)</button>
+                <button class="btn btn-primary btn-lg" id="dlPdfBtn" type="button">Download Print PDF (CR80 Â· 300 DPI)</button>
+                <button class="btn btn-secondary btn-lg" id="dlA4PdfBtn" type="button">Print Sheet PDF (A4 + Crop Marks)</button>
+              </div>
+            </div>
+
+            <div class="step-footer">
+              <button class="btn btn-secondary btn-lg" id="backToStep3" type="button">â† Change Template</button>
+              <button class="btn btn-ghost btn-lg" id="createAnotherBtn" type="button">+ Create Another Card</button>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- RIGHT COLUMN: LIVE AUTOMATIC PREVIEW (Visible on Steps 1-3) -->
+        <aside class="live-preview-panel" id="livePreviewPanel">
+          <div class="preview-card-shell">
+            <div class="preview-header">
+              <div>
+                <div class="preview-title">Live Preview</div>
+                <div class="preview-sub" id="liveTemplateLabel">Classic Â· CR80</div>
+              </div>
+              <div class="segmented" role="group" aria-label="Preview Side">
+                <button class="seg-btn active" id="liveFrontBtn" type="button">Front</button>
+                <button class="seg-btn" id="liveBackBtn" type="button">Back</button>
+              </div>
+            </div>
+
+            <div class="preview-stage">
+              <canvas id="livePreviewCanvas"></canvas>
+            </div>
+
+            <div class="preview-meta">
+              <span>Updates automatically</span>
+              <span>300 DPI Print Ready</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: SAVED CARDS ==================== -->
+  <div class="modal-backdrop hidden" id="savedModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>Saved ID Cards (Local Storage)</h3>
+        <button class="icon-btn" id="closeSavedBtn" aria-label="Close">âœ•</button>
+      </div>
+      <div class="modal-body">
+        <div class="saved-grid" id="savedCardsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PHOTO CROPPER ==================== -->
+  <div class="modal-backdrop hidden" id="cropperModal">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h3>Adjust Profile Photo</h3>
+        <button class="icon-btn" id="closeCropperBtn" aria-label="Close">âœ•</button>
+      </div>
+      <div class="modal-body">
+        <div class="cropper-stage-wrap">
+          <canvas id="cropperCanvas" width="320" height="320"></canvas>
+        </div>
+        <div class="cropper-controls">
+          <div class="form-field">
+            <label for="cropZoomRange">Zoom</label>
+            <input type="range" id="cropZoomRange" min="0.5" max="3" step="0.05" value="1" />
+          </div>
+          <div class="form-field">
+            <label>Mask Preview</label>
+            <div class="segmented">
+              <button type="button" class="seg-btn active" id="cropShapeRect">Rectangle</button>
+              <button type="button" class="seg-btn" id="cropShapeCircle">Circle</button>
+            </div>
+          </div>
+        </div>
+        <p class="helper-text">Drag the photo to center the face inside the frame.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancelCropBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="applyCropBtn">Apply Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+</body>
+</html>
+
